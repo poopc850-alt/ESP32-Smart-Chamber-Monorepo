@@ -1,0 +1,29 @@
+# PlatformIO & build outputs
+.pio/
+firmware/.pio/
+firmware/.vscode/
+firmware/build_test/
+
+# Node / Dashboard
+node_modules/
+dashboard/node_modules/
+dashboard/dist/
+dashboard/coverage/
+*.tsbuildinfo
+
+# Python / Verification caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
