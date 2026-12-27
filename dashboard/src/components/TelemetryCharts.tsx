@@ -51,36 +51,46 @@ function TelemetryTooltip({ active, payload, t }: CustomTooltipProps) {
   }
   const d = payload[0].payload;
   return (
-    <div className="rounded-xl border border-slate-200 bg-white/95 p-3 text-xs shadow-lg backdrop-blur-xs">
+    <div
+      className="rounded-xl border border-slate-200 bg-white/95 p-3 text-xs shadow-lg backdrop-blur-xs"
+      style={{ fontFamily: "'Sarabun', 'TH Sarabun New', 'TH SarabunPSK', sans-serif" }}
+    >
       <div className="mb-1.5 flex items-center justify-between gap-4 border-b border-slate-100 pb-1.5">
-        <span className="font-mono font-semibold text-slate-900">
-          {t.tooltipHour} {formatHourMinute(d.timestamp_s)}
+        <span className="font-sans font-semibold text-slate-900">
+          {t.tooltipHour}{' '}
+          <span className="font-mono tabular-nums">{formatHourMinute(d.timestamp_s)}</span>
         </span>
-        <span className="font-mono text-[11px] text-slate-500">
+        <span className="font-mono text-[11px] text-slate-500 tabular-nums">
           t = {d.timestamp_s.toLocaleString()} s
         </span>
       </div>
-      <div className="space-y-1 font-mono tabular-nums">
+      <div className="space-y-1">
         <div className="flex items-center justify-between gap-4">
-          <span className="flex items-center gap-1.5 text-slate-600">
+          <span className="flex items-center gap-1.5 font-sans text-slate-600">
             <span className="h-2 w-2 rounded-full bg-teal-600" />
             {t.legendAirTemp}
           </span>
-          <span className="font-semibold text-teal-800">{d.air_temp_c.toFixed(2)} °C</span>
+          <span className="font-mono font-semibold text-teal-800 tabular-nums">
+            {d.air_temp_c.toFixed(2)} °C
+          </span>
         </div>
         <div className="flex items-center justify-between gap-4">
-          <span className="flex items-center gap-1.5 text-slate-600">
+          <span className="flex items-center gap-1.5 font-sans text-slate-600">
             <span className="h-2 w-2 rounded-full bg-amber-600" />
             {t.legendBedTemp}
           </span>
-          <span className="font-semibold text-amber-800">{d.bed_temp_c.toFixed(2)} °C</span>
+          <span className="font-mono font-semibold text-amber-800 tabular-nums">
+            {d.bed_temp_c.toFixed(2)} °C
+          </span>
         </div>
         <div className="flex items-center justify-between gap-4">
-          <span className="flex items-center gap-1.5 text-slate-600">
+          <span className="flex items-center gap-1.5 font-sans text-slate-600">
             <span className="h-2 w-2 rounded-full bg-sky-600" />
             {t.legendRh}
           </span>
-          <span className="font-semibold text-sky-800">{d.rh_pct.toFixed(1)} %</span>
+          <span className="font-mono font-semibold text-sky-800 tabular-nums">
+            {d.rh_pct.toFixed(1)} %
+          </span>
         </div>
         <div className="mt-1.5 flex flex-wrap gap-1.5 border-t border-slate-100 pt-1.5 font-sans text-[11px]">
           <span
@@ -346,14 +356,14 @@ export function TelemetryCharts({
                 type="number"
                 domain={['dataMin', 'dataMax']}
                 tickFormatter={(v: number) => `${Math.round(v)}h`}
-                tick={{ fontSize: 11, fill: '#475569' }}
+                tick={{ fontSize: 11, fill: '#475569', fontFamily: "'Sarabun', sans-serif" }}
                 stroke="#CBD5E1"
               />
               <YAxis
                 domain={yDomainTemp}
                 tickCount={6}
                 tickFormatter={(v: number) => `${v.toFixed(1)}°`}
-                tick={{ fontSize: 11, fill: '#475569' }}
+                tick={{ fontSize: 11, fill: '#475569', fontFamily: "'Sarabun', sans-serif" }}
                 stroke="#CBD5E1"
                 width={48}
               />
@@ -403,6 +413,7 @@ export function TelemetryCharts({
                     fill: '#047857',
                     fontSize: 10,
                     fontWeight: 700,
+                    fontFamily: "'Sarabun', sans-serif",
                   }}
                 />
               ))}
@@ -486,13 +497,13 @@ export function TelemetryCharts({
                 type="number"
                 domain={['dataMin', 'dataMax']}
                 tickFormatter={(v: number) => `${Math.round(v)}h`}
-                tick={{ fontSize: 11, fill: '#475569' }}
+                tick={{ fontSize: 11, fill: '#475569', fontFamily: "'Sarabun', sans-serif" }}
                 stroke="#CBD5E1"
               />
               <YAxis
                 domain={[60, 100]}
                 tickFormatter={(v: number) => `${v}%`}
-                tick={{ fontSize: 11, fill: '#475569' }}
+                tick={{ fontSize: 11, fill: '#475569', fontFamily: "'Sarabun', sans-serif" }}
                 stroke="#CBD5E1"
                 width={46}
               />

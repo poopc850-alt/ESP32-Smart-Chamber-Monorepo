@@ -336,7 +336,7 @@ export function SourceControlBar({
             <Upload className="h-4 w-4" aria-hidden="true" />
           </div>
           <div className="mt-2 text-xs font-semibold text-slate-800">{t.csvDropTitle}</div>
-          <p className="mt-1 max-w-[240px] text-[11px] leading-snug text-slate-500">
+          <p className="mt-1 max-w-[260px] text-[11px] leading-relaxed text-slate-500">
             {t.csvDropHint}
           </p>
 

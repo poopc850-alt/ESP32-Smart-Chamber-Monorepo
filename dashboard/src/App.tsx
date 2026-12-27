@@ -23,6 +23,10 @@ export function App() {
   const [lang, setLang] = useState<Language>('en');
   const t = TRANSLATIONS[lang];
 
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
   const [sourceMode, setSourceMode] = useState<DataSourceMode>('demo');
   const [demoPresetC, setDemoPresetC] = useState<18 | 25>(18);
   const [points, setPoints] = useState<TelemetryPoint[]>(() => generateDemoMaltingRun(18));
